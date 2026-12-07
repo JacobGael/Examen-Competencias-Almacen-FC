@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Almacén de Ciencias · Inventario y Préstamos</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+
+<!-- ============================ ENCABEZADO ============================ -->
+<header class="topbar">
+  <div class="brand">
+    <span class="logo" aria-hidden="true">⚗</span>
+    <div>
+      <h1>Almacén de Ciencias</h1>
+      <p>Inventario y préstamos de laboratorio</p>
+    </div>
+  </div>
+  <nav class="roles" aria-label="Perfil de trabajo">
+    <button class="role-btn active" data-role="almacenista">Almacenista</button>
+    <button class="role-btn" data-role="administradora">Administradora</button>
+    <button class="role-btn" data-role="docente">Docente</button>
+  </nav>
+</header>
+
+<section class="kpis" id="kpis" aria-label="Resumen"></section>
+
+<main>
+
+<!-- ============================ ALMACENISTA ============================ -->
+<section class="role-panel active" id="role-almacenista">
+  <nav class="subtabs">
+    <button class="subtab active" data-view="entrega">Ventanilla de entrega</button>
+    <button class="subtab" data-view="devoluciones">Recepción de devoluciones</button>
+    <button class="subtab" data-view="estado">Verificación de estado</button>
+    <button class="subtab" data-view="prestatarios">Prestatarios</button>
+  </nav>
+
+  <!-- Ventanilla de entrega -->
+  <div class="view active" id="view-entrega">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Nueva entrega</h2>
+        <div class="segmented">
+          <label><input type="radio" name="modo-entrega" value="directo" checked> Préstamo directo</label>
+          <label><input type="radio" name="modo-entrega" value="solicitud"> Atender práctica aprobada</label>
+        </div>
+
+        <form id="form-entrega" autocomplete="off">
+          <div id="entrega-directo">
+            <label>Prestatario
+              <select id="ent-usuario"></select>
+            </label>
+            <div id="ent-estado-usuario" class="status-box"></div>
+
+            <div class="row-3">
+              <label>Fecha de uso <input type="date" id="ent-fecha"></label>
+              <label>Hora inicio <input type="time" id="ent-hi"></label>
+              <label>Hora fin <input type="time" id="ent-hf"></label>
+            </div>
+            <p class="hint">Las horas son obligatorias si se incluyen equipos de medición u ópticos (marcados con ⏱).</p>
+
+            <fieldset>
+              <legend>Artículos</legend>
+              <div class="row-add">
+                <select id="ent-articulo"></select>
+                <input type="number" id="ent-cantidad" min="0" step="any" value="1" aria-label="Cantidad">
+                <button type="button" id="ent-agregar" class="secondary">Agregar</button>
+              </div>
+              <table class="table compact" id="ent-lineas">
+                <thead><tr><th>Artículo</th><th class="num">Cantidad</th><th class="num">Disponible</th><th></th></tr></thead>
+                <tbody></tbody>
+              </table>
+            </fieldset>
+          </div>
+
+          <div id="entrega-solicitud" hidden>
+            <label>Solicitud de práctica aprobada
+              <select id="ent-solicitud"></select>
+            </label>
+            <div id="ent-solicitud-detalle" class="status-box"></div>
+          </div>
+
+          <div class="row-2">
+            <label>Entregado por <input id="ent-almacenista" value="Almacenista de turno"></label>
+            <label>Observaciones <input id="ent-obs"></label>
+          </div>
+          <button type="submit" class="primary">Registrar entrega</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Comprobante</h2>
+        <div id="ent-resultado" class="muted">Aquí aparecerá el comprobante de la entrega y las alertas de existencia.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Recepción de devoluciones -->
+  <div class="view" id="view-devoluciones">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Préstamos activos</h2>
+        <input type="search" id="dev-buscar" placeholder="Buscar por nombre, matrícula o número de préstamo">
+        <div class="table-wrap">
+          <table class="table" id="dev-lista">
+            <thead><tr><th>#</th><th>Prestatario</th><th>Uso</th><th>Límite</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Registrar devolución</h2>
+        <div id="dev-detalle" class="muted">Seleccione un préstamo de la lista.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Verificación de estado -->
+  <div class="view" id="view-estado">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Estado del prestatario</h2>
+        <label>Prestatario <select id="est-usuario"></select></label>
+        <div id="est-resultado" class="muted">Seleccione a una persona para ver si puede recibir préstamos.</div>
+      </div>
+      <div class="card">
+        <h2>Adeudos activos</h2>
+        <div id="est-adeudos"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Prestatarios (M2) -->
+  <div class="view" id="view-prestatarios">
+    <div class="grid-2 wide-right">
+      <div class="card">
+        <h2 id="usr-titulo">Registrar prestatario</h2>
+        <form id="form-usuario" autocomplete="off">
+          <input type="hidden" id="usr-id">
+          <label>Tipo
+            <select id="usr-tipo">
+              <option value="estudiante">Estudiante</option>
+              <option value="docente">Docente</option>
+              <option value="externo">Tercera persona (externo)</option>
+            </select>
+          </label>
+          <label>Nombre completo <input id="usr-nombre"></label>
+          <label>Matrícula / no. de empleado / identificación <input id="usr-identificador"></label>
+          <div class="row-2">
+            <label>Correo <input type="email" id="usr-correo"></label>
+            <label>Teléfono <input id="usr-telefono"></label>
+          </div>
+          <label id="usr-adscripcion-lbl">Carrera o departamento <input id="usr-adscripcion"></label>
+          <div id="usr-externo" class="externo-box" hidden>
+            <p class="hint">Obligatorio para terceras personas.</p>
+            <label>Responsable académico * <input id="usr-responsable"></label>
+            <label>Institución de procedencia * <input id="usr-institucion"></label>
+          </div>
+          <label class="check"><input type="checkbox" id="usr-activo" checked> Activo</label>
+          <div class="actions">
+            <button type="submit" class="primary">Guardar</button>
+            <button type="button" id="usr-cancelar" class="ghost">Limpiar</button>
+          </div>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Padrón de prestatarios</h2>
+        <div class="toolbar">
+          <input type="search" id="usr-buscar" placeholder="Buscar nombre o identificador">
+          <select id="usr-filtro-tipo">
+            <option value="">Todos</option><option value="estudiante">Estudiantes</option>
+            <option value="docente">Docentes</option><option value="externo">Externos</option>
+          </select>
+        </div>
+        <div class="table-wrap">
+          <table class="table" id="usr-tabla">
+            <thead><tr><th>Nombre</th><th>Tipo</th><th>Identificador</th><th>Estado</th><th></th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ ADMINISTRADORA ============================ -->
+<section class="role-panel" id="role-administradora">
+  <nav class="subtabs">
+    <button class="subtab active" data-view="inventario">Inventario unificado</button>
+    <button class="subtab" data-view="solicitudes">Solicitudes de práctica</button>
+    <button class="subtab" data-view="historial">Préstamos y adeudos</button>
+    <button class="subtab" data-view="parametros">Parámetros</button>
+  </nav>
+
+  <div class="view active" id="view-inventario">
+    <div id="inv-alertas"></div>
+    <div class="card">
+      <div class="toolbar">
+        <input type="search" id="inv-buscar" placeholder="Buscar por nombre, clave o ubicación">
+        <select id="inv-categoria">
+          <option value="">Todas las categorías</option>
+          <option value="reactivo">Reactivos</option>
+          <option value="cristaleria">Cristalería</option>
+          <option value="equipo_biologia">Equipo de biología</option>
+          <option value="equipo_fisica">Equipo de física</option>
+        </select>
+        <label class="check"><input type="checkbox" id="inv-solo-alertas"> Solo bajo mínimo</label>
+        <span class="spacer"></span>
+        <button id="inv-nuevo" class="primary">+ Nuevo artículo</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="inv-tabla">
+          <thead><tr>
+            <th>Clave</th><th>Nombre</th><th>Categoría</th><th>Ubicación</th>
+            <th class="num">Total</th><th class="num">Disponible</th><th class="num">En uso</th><th class="num">Mínimo</th><th></th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="view-solicitudes">
+    <div class="card">
+      <div class="toolbar">
+        <select id="sol-filtro-estado">
+          <option value="">Todos los estados</option>
+          <option value="pendiente" selected>Pendientes</option>
+          <option value="aprobada">Aprobadas</option>
+          <option value="atendida">Atendidas</option>
+          <option value="rechazada">Rechazadas</option>
+          <option value="cancelada">Canceladas</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table class="table" id="sol-tabla">
+          <thead><tr><th>#</th><th>Fecha y horario</th><th>Docente</th><th>Práctica</th><th>Artículos</th><th>Estado</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="view-historial">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Préstamos</h2>
+        <select id="his-estado">
+          <option value="">Todos</option>
+          <option value="activo">Activos</option>
+          <option value="devuelto">Devueltos</option>
+          <option value="devuelto_con_incidencias">Con incidencias</option>
+        </select>
+        <div class="table-wrap"><table class="table" id="his-prestamos">
+          <thead><tr><th>#</th><th>Prestatario</th><th>Artículos</th><th>Límite</th><th>Estado</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>
+      <div class="card">
+        <h2>Adeudos</h2>
+        <div class="table-wrap"><table class="table" id="his-adeudos">
+          <thead><tr><th>#</th><th>Persona</th><th>Artículo</th><th>Motivo</th><th>Estado</th></tr></thead>
+          <tbody></tbody>
+        </table></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="view-parametros">
+    <div class="card narrow">
+      <h2>Parámetros operativos</h2>
+      <p class="hint">Estos valores se leen de la base de datos en cada operación: los cambios aplican de inmediato.</p>
+      <form id="form-parametros"></form>
+    </div>
+  </div>
+</section>
+
+<!-- ============================ DOCENTE ============================ -->
+<section class="role-panel" id="role-docente">
+  <nav class="subtabs">
+    <button class="subtab active" data-view="nueva-solicitud">Solicitar práctica</button>
+    <button class="subtab" data-view="mis-solicitudes">Mis solicitudes</button>
+  </nav>
+  <div class="docente-bar card">
+    <label>Docente <select id="doc-docente"></select></label>
+  </div>
+
+  <div class="view active" id="view-nueva-solicitud">
+    <div class="grid-2">
+      <div class="card">
+        <h2>Solicitud de práctica</h2>
+        <form id="form-solicitud" autocomplete="off">
+          <label>Nombre de la práctica <input id="sol-nombre"></label>
+          <div class="row-2">
+            <label>Asignatura <input id="sol-asignatura"></label>
+            <label>Grupo <input id="sol-grupo"></label>
+          </div>
+          <div class="row-2">
+            <label>Número de alumnos <input type="number" id="sol-alumnos" min="1" value="20"></label>
+            <label>Laboratorio <input id="sol-laboratorio"></label>
+          </div>
+          <div class="row-3">
+            <label>Fecha <input type="date" id="sol-fecha"></label>
+            <label>Hora inicio <input type="time" id="sol-hi" value="10:00"></label>
+            <label>Hora fin <input type="time" id="sol-hf" value="12:00"></label>
+          </div>
+          <fieldset>
+            <legend>Material y equipo</legend>
+            <div class="row-add">
+              <select id="sol-articulo"></select>
+              <input type="number" id="sol-cantidad" min="0" step="any" value="1" aria-label="Cantidad">
+              <button type="button" id="sol-agregar" class="secondary">Agregar</button>
+            </div>
+            <table class="table compact" id="sol-lineas">
+              <thead><tr><th>Artículo</th><th class="num">Cantidad</th><th class="num">Disponible</th><th></th></tr></thead>
+              <tbody></tbody>
+            </table>
+          </fieldset>
+          <label>Observaciones <textarea id="sol-obs" rows="2"></textarea></label>
+          <button type="submit" class="primary">Enviar solicitud</button>
+        </form>
+      </div>
+      <div class="card">
+        <h2>Resultado</h2>
+        <div id="sol-resultado" class="muted">El sistema valida existencias, horario de servicio, anticipación y traslapes de equipos al enviar.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="view" id="view-mis-solicitudes">
+    <div class="card">
+      <div class="table-wrap">
+        <table class="table" id="doc-tabla">
+          <thead><tr><th>#</th><th>Fecha y horario</th><th>Práctica</th><th>Artículos</th><th>Estado</th><th></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Diálogo de alta/edición de artículo -->
+<dialog id="dlg-articulo">
+  <form id="form-articulo" method="dialog" autocomplete="off">
+    <h2 id="art-titulo">Nuevo artículo</h2>
+    <input type="hidden" id="art-id">
+    <div class="row-2">
+      <label>Clave <input id="art-clave"></label>
+      <label>Unidad <input id="art-unidad" value="pieza" placeholder="pieza, g, mL"></label>
+    </div>
+    <label>Nombre <input id="art-nombre"></label>
+    <div class="row-2">
+      <label>Categoría
+        <select id="art-categoria">
+          <option value="reactivo">Reactivo</option>
+          <option value="cristaleria">Cristalería</option>
+          <option value="equipo_biologia">Equipo de biología</option>
+          <option value="equipo_fisica">Equipo de física</option>
+        </select>
+      </label>
+      <label>Control de horario
+        <select id="art-subtipo">
+          <option value="general">General (sin horario)</option>
+          <option value="medicion">Equipo de medición ⏱</option>
+          <option value="optico">Equipo óptico ⏱</option>
+        </select>
+      </label>
+    </div>
+    <div class="row-2">
+      <label>Existencia total <input type="number" id="art-total" min="0" step="any"></label>
+      <label>Existencia mínima <input type="number" id="art-minima" min="0" step="any" placeholder="Vacío = valor por defecto"></label>
+    </div>
+    <label>Ubicación <input id="art-ubicacion"></label>
+    <label>Descripción <textarea id="art-descripcion" rows="2"></textarea></label>
+    <label class="check"><input type="checkbox" id="art-activo" checked> Activo</label>
+    <p class="hint" id="art-nota"></p>
+    <div class="actions">
+      <button type="submit" class="primary" value="guardar">Guardar</button>
+      <button type="button" class="ghost" id="art-cerrar">Cancelar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
