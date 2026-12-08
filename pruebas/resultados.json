@@ -1,0 +1,354 @@
+[
+ {
+  "id": "CP-01.1",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "Préstamo rechazado. | Existencia insuficiente de «Bureta de vidrio 50 mL»: se solicitan 2 pieza y solo hay 1 disponible(s).",
+  "extra": "disp=1.0",
+  "pasa": true
+ },
+ {
+  "id": "CP-01.2",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "Préstamo rechazado. | Existencia insuficiente de «Bureta de vidrio 50 mL»: se solicitan 2 pieza y solo hay 1 disponible(s).",
+  "extra": "",
+  "pasa": true
+ },
+ {
+  "id": "CP-01.3",
+  "esperado": 400,
+  "obtenido": 400,
+  "mensaje": "Renglón 1: la cantidad debe ser mayor que cero.",
+  "extra": "",
+  "pasa": true
+ },
+ {
+  "id": "CP-01.4",
+  "esperado": 400,
+  "obtenido": 400,
+  "mensaje": "Renglón 1: la cantidad debe ser mayor que cero.",
+  "extra": "",
+  "pasa": true
+ },
+ {
+  "id": "CP-01.5",
+  "esperado": 400,
+  "obtenido": 400,
+  "mensaje": "«Bureta de vidrio 50 mL» se presta por piezas completas (cantidad entera).",
+  "extra": "",
+  "pasa": true
+ },
+ {
+  "id": "CP-01.6",
+  "esperado": 201,
+  "obtenido": 201,
+  "mensaje": "Préstamo #3 registrado. Fecha límite de devolución: 2026-12-09.",
+  "extra": "disp=0.0; alertas=1",
+  "pasa": true
+ },
+ {
+  "id": "CP-01.7",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "Préstamo rechazado. | Existencia insuficiente de «Bureta de vidrio 50 mL»: se solicitan 1 pieza y solo hay 0 disponible(s).",
+  "extra": "disp=0.0",
+  "pasa": true
+ },
+ {
+  "id": "CP-01.8",
+  "esperado": 200,
+  "obtenido": 200,
+  "mensaje": "Devolución registrada en el préstamo #3.",
+  "extra": "disp=1.0",
+  "pasa": true
+ },
+ {
+  "id": "CP-01.9",
+  "esperado": 201,
+  "obtenido": 201,
+  "mensaje": "Préstamo #4 registrado. Fecha límite de devolución: 2026-12-09.",
+  "extra": "",
+  "pasa": true
+ },
+ {
+  "id": "CP-01.10",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "Préstamo rechazado. | Existencia insuficiente de «Vaso de precipitado 250 mL»: se solicitan 29 pieza y solo hay 28 disponible(s).",
+  "extra": "disp=28.0",
+  "pasa": true
+ },
+ {
+  "id": "CP-01.11",
+  "esperado": 201,
+  "obtenido": 201,
+  "mensaje": "Préstamo #5 registrado. Fecha límite de devolución: 2026-12-09.",
+  "extra": "disp=0.0",
+  "pasa": true
+ },
+ {
+  "id": "CP-02.1",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "Préstamo rechazado. | Existencia insuficiente de «Cloruro de sodio (NaCl) R.A.»: se solicitan 500.5 g y solo hay 500 disponible(s).",
+  "extra": "disp=500.0",
+  "pasa": true
+ },
+ {
+  "id": "CP-02.2",
+  "esperado": 201,
+  "obtenido": 201,
+  "mensaje": "Préstamo #6 registrado. Fecha límite de devolución: 2026-12-09.",
+  "extra": "disp=100.5; alertas=0",
+  "pasa": true
+ },
+ {
+  "id": "CP-02.3",
+  "esperado": 201,
+  "obtenido": 201,
+  "mensaje": "Préstamo #7 registrado. Fecha límite de devolución: 2026-12-09.",
+  "extra": "disp=100.0; alerta=ALERTA DE EXISTENCIA: «Cloruro de sodio (NaCl) R.A.» llegó a",
+  "pasa": true
+ },
+ {
+  "id": "CP-02.4",
+  "esperado": 201,
+  "obtenido": 201,
+  "mensaje": "Préstamo #8 registrado. Fecha límite de devolución: 2026-12-09.",
+  "extra": "disp=0.0; total=0.0; alerta=sí; estado=devuelto",
+  "pasa": true
+ },
+ {
+  "id": "CP-02.5",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "Préstamo rechazado. | Existencia insuficiente de «Cloruro de sodio (NaCl) R.A.»: se solicitan 0.001 g y solo hay 0 disponible(s).",
+  "extra": "disp=0.0",
+  "pasa": true
+ },
+ {
+  "id": "CP-02.6",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "Préstamo rechazado. | Existencia insuficiente de «Cloruro de sodio (NaCl) R.A.»: se solicitan 1 g y solo hay 0 disponible(s).",
+  "extra": "disp=0.0",
+  "pasa": true
+ },
+ {
+  "id": "CP-02.7",
+  "esperado": "CHECK rechaza",
+  "obtenido": "RECHAZADO: CHECK constraint failed: existencia_disponible >= 0",
+  "mensaje": "",
+  "extra": "",
+  "pasa": true
+ },
+ {
+  "id": "CP-03.1",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "Solicitud rechazada por las validaciones de inventario y horario. | Traslape de horario: el equipo de medición «Osciloscopio digital 100 MHz» ya está ocupado el 2026-12-11 de 08:00 a 10:00 (solicitud de práctica #2 (pend",
+  "extra": "09:00-11:00",
+  "pasa": true
+ },
+ {
+  "id": "CP-03.2",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "Solicitud rechazada por las validaciones de inventario y horario. | Traslape de horario: el equipo de medición «Osciloscopio digital 100 MHz» ya está ocupado el 2026-12-11 de 08:00 a 10:00 (solicitud de práctica #2 (pend",
+  "extra": "07:00-08:30",
+  "pasa": true
+ },
+ {
+  "id": "CP-03.3",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "Solicitud rechazada por las validaciones de inventario y horario. | Traslape de horario: el equipo de medición «Osciloscopio digital 100 MHz» ya está ocupado el 2026-12-11 de 08:00 a 10:00 (solicitud de práctica #2 (pend",
+  "extra": "08:30-09:30",
+  "pasa": true
+ },
+ {
+  "id": "CP-03.4",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "Solicitud rechazada por las validaciones de inventario y horario. | Traslape de horario: el equipo de medición «Osciloscopio digital 100 MHz» ya está ocupado el 2026-12-11 de 08:00 a 10:00 (solicitud de práctica #2 (pend",
+  "extra": "07:00-11:00",
+  "pasa": true
+ },
+ {
+  "id": "CP-03.5",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "Solicitud rechazada por las validaciones de inventario y horario. | Traslape de horario: el equipo de medición «Osciloscopio digital 100 MHz» ya está ocupado el 2026-12-11 de 08:00 a 10:00 (solicitud de práctica #2 (pend",
+  "extra": "08:00-10:00",
+  "pasa": true
+ },
+ {
+  "id": "CP-03.6",
+  "esperado": 201,
+  "obtenido": 201,
+  "mensaje": "Solicitud #3 registrada; queda pendiente de aprobación.",
+  "extra": "10:00-11:00",
+  "pasa": true
+ },
+ {
+  "id": "CP-03.7",
+  "esperado": 201,
+  "obtenido": 201,
+  "mensaje": "Solicitud #4 registrada; queda pendiente de aprobación.",
+  "extra": "07:00-08:00",
+  "pasa": true
+ },
+ {
+  "id": "CP-03.8",
+  "esperado": 201,
+  "obtenido": 201,
+  "mensaje": "Solicitud #5 registrada; queda pendiente de aprobación.",
+  "extra": "misma hora, otra fecha",
+  "pasa": true
+ },
+ {
+  "id": "CP-03.9",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "Préstamo rechazado. | Traslape de horario: el equipo de medición «Osciloscopio digital 100 MHz» ya está ocupado el 2026-12-11 de 10:00 a 11:00 (solicitud de práctica #3 (pendiente), Dra. Patricia Gómez Lara).",
+  "extra": "préstamo vs solicitud",
+  "pasa": true
+ },
+ {
+  "id": "CP-03.10",
+  "esperado": 400,
+  "obtenido": 400,
+  "mensaje": "Los equipos de medición u ópticos requieren fecha y rango de horas de uso. | Multímetro digital",
+  "extra": "sin horas",
+  "pasa": true
+ },
+ {
+  "id": "CP-03.11",
+  "esperado": 201,
+  "obtenido": 201,
+  "mensaje": "Préstamo #9 registrado. Fecha límite de devolución: 2026-12-09.",
+  "extra": "",
+  "pasa": true
+ },
+ {
+  "id": "CP-03.12",
+  "esperado": 201,
+  "obtenido": 201,
+  "mensaje": "Préstamo #10 registrado. Fecha límite de devolución: 2026-12-09.",
+  "extra": "centrífuga (general)",
+  "pasa": true
+ },
+ {
+  "id": "CP-04.1",
+  "esperado": 201,
+  "obtenido": 201,
+  "mensaje": "Préstamo #11 registrado. Fecha límite de devolución: 2026-12-09.",
+  "extra": "total=20.0; disp=17.0",
+  "pasa": true
+ },
+ {
+  "id": "CP-04.2",
+  "esperado": 200,
+  "obtenido": 200,
+  "mensaje": "Devolución registrada en el préstamo #11. Se generaron 2 adeudo(s); el usuario queda bloqueado hasta liquidarlos.",
+  "extra": "adeudos=2; total=18.0; disp=18.0; estado=devuelto_con_incidencias",
+  "pasa": true
+ },
+ {
+  "id": "CP-04.3",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "Préstamo bloqueado: «María Fernández Gil» tiene 2 adeudo(s) activo(s). Debe liquidarlos antes de recibir nuevos préstamos. | Adeudo #2: 1 pieza de «Matraz Erlenmeyer 250 mL» (Dañado) – préstamo #11",
+  "extra": "",
+  "pasa": true
+ },
+ {
+  "id": "CP-04.4",
+  "esperado": 200,
+  "obtenido": 200,
+  "mensaje": "puede_recibir_prestamo=False; Tiene 2 adeudo(s) activo(s).",
+  "extra": "",
+  "pasa": true
+ },
+ {
+  "id": "CP-04.5",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "«Vaso de precipitado 250 mL»: se reportan 3 unidades pero solo hay 2 pendiente(s) de devolución.",
+  "extra": "",
+  "pasa": true
+ },
+ {
+  "id": "CP-04.6",
+  "esperado": 200,
+  "obtenido": 200,
+  "mensaje": "Adeudo #2 liquidado (reposicion). Aún tiene 1 adeudo(s) activo(s).",
+  "extra": "total=19.0",
+  "pasa": true
+ },
+ {
+  "id": "CP-04.7",
+  "esperado": 409,
+  "obtenido": 409,
+  "mensaje": "Préstamo bloqueado: «María Fernández Gil» tiene 1 adeudo(s) activo(s). Debe liquidarlos antes de recibir nuevos préstamos. | Adeudo #3: 1 pieza de «Matraz Erlenmeyer 250 mL» (Faltante) – préstamo #11",
+  "extra": "",
+  "pasa": true
+ },
+ {
+  "id": "CP-04.8",
+  "esperado": 200,
+  "obtenido": 200,
+  "mensaje": "Adeudo #3 liquidado (pago). El usuario ya puede recibir préstamos.",
+  "extra": "",
+  "pasa": true
+ },
+ {
+  "id": "CP-04.9",
+  "esperado": 201,
+  "obtenido": 201,
+  "mensaje": "Préstamo #12 registrado. Fecha límite de devolución: 2026-12-09.",
+  "extra": "",
+  "pasa": true
+ },
+ {
+  "id": "CP-05.1",
+  "esperado": "1×201 + 1×409 en cada ronda",
+  "obtenido": "30/30 rondas con exactamente un ganador",
+  "mensaje": "30/30 rechazos por existencia insuficiente",
+  "extra": "disp final=1.0; ganó docente 4: 14 veces, docente 5: 16 veces",
+  "pasa": true
+ },
+ {
+  "id": "CP-05.2",
+  "esperado": "[201, 409]",
+  "obtenido": "[201, 409]",
+  "mensaje": "Existencia insuficiente de «Hidróxido de sodio en lentejas»: se solicitan 120 g y solo hay 0 disponible(s).",
+  "extra": "disp=0.0",
+  "pasa": true
+ },
+ {
+  "id": "CP-05.3",
+  "esperado": "1×201 y 3×409",
+  "obtenido": "[201, 409, 409, 409]",
+  "mensaje": "3/3 rechazos por existencia insuficiente",
+  "extra": "disp=0.0",
+  "pasa": true
+ },
+ {
+  "id": "CP-05.4",
+  "esperado": "[201, 409]",
+  "obtenido": "[201, 409]",
+  "mensaje": "Traslape de horario: el equipo de medición «Balanza analítica 0.1 mg» ya está ocupado el 2026-12-12 de 15:00 a 17:00 (solicitud de práctica #7 (pendiente), Dra. Patricia Gómez Lara).",
+  "extra": "",
+  "pasa": true
+ },
+ {
+  "id": "CP-05.5",
+  "esperado": "[201, 409]",
+  "obtenido": "[201, 201]",
+  "mensaje": "entregas en ventanilla: [201, 409]",
+  "extra": "DEF-01",
+  "pasa": false
+ }
+]
